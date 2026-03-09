@@ -1,0 +1,7 @@
+---
+
+# Mitigates: SSH brute force attacks, unauthorized access
+
+- name: Include SSH hardening tasks
+  ansible.builtin.include_tasks: ssh.yml
+  tags: ssh

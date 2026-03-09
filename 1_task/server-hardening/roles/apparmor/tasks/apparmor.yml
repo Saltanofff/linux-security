@@ -1,0 +1,36 @@
+---
+- name: Install AppArmor
+  ansible.builtin.apt:
+    name:
+      - apparmor
+      - apparmor-utils
+    state: present
+  tags: apparmor
+
+- name: Ensure AppArmor service is running
+  ansible.builtin.systemd:
+    name: apparmor
+    state: started
+    enabled: true
+  tags: apparmor
+
+- name: Check AppArmor status
+  ansible.builtin.command: aa-status
+  register: apparmor_status
+  changed_when: false
+  tags: apparmor, validation
+
+- name: Display AppArmor status
+  ansible.builtin.debug:
+    var: apparmor_status.stdout_lines
+  tags: apparmor, validation
+
+- name: Enable AppArmor profiles for common services
+  ansible.builtin.command: "aa-enforce {{ item }}"
+  loop:
+    - /usr/sbin/sshd
+    - /usr/bin/python3
+  register: aa_enforce_result
+  changed_when: "'changing' in aa_enforce_result.stdout or 'setting' in aa_enforce_result.stdout"
+  failed_when: false
+  tags: apparmor

@@ -1,0 +1,6 @@
+---
+# Mitigates: Automated brute-force attacks, repeated failed login attempts
+# Bans IP addresses after configurable number of failures
+- name: Include Fail2Ban tasks
+  ansible.builtin.include_tasks: fail2ban.yml
+  tags: intrusion_prevention, fail2ban

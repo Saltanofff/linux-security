@@ -1,0 +1,55 @@
+[DEFAULT]
+# Ban hosts for this duration (seconds)
+bantime = {{ fail2ban_bantime }}
+
+# Time window for counting failures (seconds)
+findtime = {{ fail2ban_findtime }}
+
+# Number of failures before ban
+maxretry = {{ fail2ban_maxretry }}
+
+# Backend for monitoring log files
+backend = auto
+
+# Action to take when ban triggered
+action = %(action_mwl)s
+
+# Destination email for reports
+destemail = root@localhost
+
+# Sender email for reports
+sender = root@localhost
+
+# Enable email notifications
+mta = sendmail
+
+# Default protocol
+protocol = tcp
+
+# Chain to use
+chain = INPUT
+
+# Ban action
+banaction = ufw
+
+# -----------------------------------------------------------------------------
+# SSH Jail - Protects against SSH brute force attacks
+# -----------------------------------------------------------------------------
+[sshd]
+enabled = true
+port = {{ ssh_port }}
+filter = sshd
+logpath = {{ fail2ban_logpath }}
+maxretry = {{ fail2ban_maxretry }}
+bantime = {{ fail2ban_bantime }}
+
+# -----------------------------------------------------------------------------
+# SSH DDoS Jail - Protects against SSH DDoS attacks
+# -----------------------------------------------------------------------------
+[sshd-ddos]
+enabled = true
+port = {{ ssh_port }}
+filter = sshd-ddos
+logpath = {{ fail2ban_logpath }}
+maxretry = 6
+bantime = {{ fail2ban_bantime }}

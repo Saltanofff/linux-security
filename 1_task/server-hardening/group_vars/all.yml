@@ -1,0 +1,90 @@
+---
+# SSH Configuration
+ssh_port: 2222
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
+ssh_pubkey_authentication: "yes"
+ssh_max_auth_tries: 3
+ssh_client_alive_interval: 300
+ssh_client_alive_count_max: 2
+ssh_x11_forwarding: "no"
+ssh_allow_tcp_forwarding: "no"
+ssh_permit_empty_passwords: "no"
+ssh_protocol: 2
+
+# Allowed ports for SSH access (for UFW)
+allowed_ssh_ports:
+  - "{{ ssh_port }}"
+
+# Firewall Configuration
+allowed_ports:
+  - "{{ ssh_port }}"
+  - 80  
+  - 443  
+
+# Service Configuration
+disabled_services:
+  - avahi-daemon
+  - cups
+  - bluetooth
+  - rpcbind
+  - nfs-common
+  - nis
+
+# Kernel Hardening (sysctl)
+sysctl_settings:
+  # IP Forwarding
+  net.ipv4.ip_forward: 0
+  net.ipv6.conf.all.forwarding: 0
+
+  # Source Routing
+  net.ipv4.conf.all.accept_source_route: 0
+  net.ipv4.conf.default.accept_source_route: 0
+  net.ipv6.conf.all.accept_source_route: 0
+  net.ipv6.conf.default.accept_source_route: 0
+
+  # ICMP Redirects
+  net.ipv4.conf.all.accept_redirects: 0
+  net.ipv4.conf.default.accept_redirects: 0
+  net.ipv6.conf.all.accept_redirects: 0
+  net.ipv6.conf.default.accept_redirects: 0
+  net.ipv4.conf.all.secure_redirects: 0
+  net.ipv4.conf.default.secure_redirects: 0
+  net.ipv4.conf.all.send_redirects: 0
+  net.ipv4.conf.default.send_redirects: 0
+
+  # Reverse Path Filtering
+  net.ipv4.conf.all.rp_filter: 1
+  net.ipv4.conf.default.rp_filter: 1
+
+  # SYN Cookies (DoS protection)
+  net.ipv4.tcp_syncookies: 1
+
+  # ICMP Broadcast
+  net.ipv4.icmp_echo_ignore_broadcasts: 1
+
+  # Bogus Error Messages
+  net.ipv4.icmp_ignore_bogus_error_responses: 1
+
+  # Log Martians (suspicious packets)
+  net.ipv4.conf.all.log_martians: 1
+  net.ipv4.conf.default.log_martians: 1
+
+  # IPv6
+  net.ipv6.conf.all.disable_ipv6: 1
+  net.ipv6.conf.default.disable_ipv6: 1
+  net.ipv6.conf.lo.disable_ipv6: 1
+
+# Fail2Ban Configuration
+fail2ban_enabled: true
+fail2ban_bantime: 3600
+fail2ban_findtime: 600
+fail2ban_maxretry: 5
+fail2ban_logpath: /var/log/auth.log
+
+# AppArmor Configuration
+apparmor_enabled: true
+
+# System Updates (general + security)
+auto_updates_enabled: true
+

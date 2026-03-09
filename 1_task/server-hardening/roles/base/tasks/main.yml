@@ -1,0 +1,11 @@
+---
+# Orchestrates base hardening tasks: updates and service minimization
+# Ensures system has latest security patches
+- name: Include update tasks
+  ansible.builtin.include_tasks: updates.yml
+  tags: base, updates
+  
+# Disables non-essential services to reduce vulnerability exposure
+- name: Include service tasks
+  ansible.builtin.include_tasks: services.yml
+  tags: base, services

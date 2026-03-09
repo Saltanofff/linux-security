@@ -1,0 +1,7 @@
+---
+
+# AppArmor mandatory access control (MAC) system
+# Mitigates: Post-compromise containment, privilege escalation
+- name: Include AppArmor tasks
+  ansible.builtin.include_tasks: apparmor.yml
+  tags: apparmor

@@ -1,0 +1,88 @@
+
+# -----------------------------------------------------------------------------
+# Network and Protocol Settings
+# -----------------------------------------------------------------------------
+Protocol {{ ssh_protocol }}
+
+# Listen on configured port
+Port {{ ssh_port }}
+
+# Address family (both IPv4 and IPv6)
+AddressFamily any
+
+# -----------------------------------------------------------------------------
+# Authentication Settings
+# -----------------------------------------------------------------------------
+
+# Disable root login (forces use of regular user accounts)
+PermitRootLogin {{ ssh_permit_root_login }}
+
+# Disable password authentication (use key-based auth only)
+PasswordAuthentication {{ ssh_password_authentication }}
+
+# Enable public key authentication
+PubkeyAuthentication {{ ssh_pubkey_authentication }}
+
+# Disable empty passwords
+PermitEmptyPasswords {{ ssh_permit_empty_passwords }}
+
+# Maximum authentication attempts before disconnection
+MaxAuthTries {{ ssh_max_auth_tries }}
+
+# Maximum number of concurrent unauthenticated connections
+MaxStartups 10:30:60
+
+# -----------------------------------------------------------------------------
+# Session Settings
+# -----------------------------------------------------------------------------
+
+# Client alive interval (seconds) - detects dead connections
+ClientAliveInterval {{ ssh_client_alive_interval }}
+
+# Number of client alive messages before disconnect
+ClientAliveCountMax {{ ssh_client_alive_count_max }}
+
+# Login grace time (seconds)
+LoginGraceTime 60
+
+# -----------------------------------------------------------------------------
+# Security Restrictions
+# -----------------------------------------------------------------------------
+# Disable X11 forwarding (reduces attack surface)
+X11Forwarding {{ ssh_x11_forwarding }}
+
+# Disable TCP forwarding (prevents tunneling)
+AllowTcpForwarding {{ ssh_allow_tcp_forwarding }}
+
+# Disable agent forwarding
+AllowAgentForwarding no
+
+# Disable tunnel device forwarding
+PermitTunnel no
+
+# -----------------------------------------------------------------------------
+# Logging
+# -----------------------------------------------------------------------------
+# Enable verbose logging for security auditing
+LogLevel VERBOSE
+
+# Syslog facility
+SyslogFacility AUTH
+
+# -----------------------------------------------------------------------------
+# Miscellaneous
+# -----------------------------------------------------------------------------
+# Print last login information
+PrintLastLog yes
+
+# Print message of the day
+PrintMotd no
+
+# Strict mode - check file permissions before accepting login
+StrictModes yes
+
+# Use PAM for authentication
+UsePAM yes
+
+# Set TCP keep alive
+TCPKeepAlive yes

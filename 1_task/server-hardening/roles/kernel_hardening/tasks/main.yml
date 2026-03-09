@@ -1,0 +1,6 @@
+---
+
+# Mitigates: Network attacks, kernel exploitation, IP spoofing
+- name: Include sysctl hardening tasks
+  ansible.builtin.include_tasks: sysctl.yml
+  tags: kernel_hardening, sysctl

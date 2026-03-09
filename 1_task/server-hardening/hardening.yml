@@ -1,0 +1,43 @@
+---
+- name: Server Security Hardening
+  hosts: all
+  become: true
+  gather_facts: true
+
+  pre_tasks:
+    - name: Display hardening start message
+      ansible.builtin.debug:
+        msg: "Starting server hardening process on {{ inventory_hostname }}"
+      tags: always
+
+    - name: Check if running with root privileges
+      ansible.builtin.assert:
+        that:
+          - ansible_effective_user_id == 0
+        fail_msg: "This playbook must be run with become: true"
+      tags: always
+
+  roles:
+    - role: base
+      tags: base
+
+    - role: firewall
+      tags: firewall
+
+    - role: ssh_hardening
+      tags: ssh
+
+    - role: intrusion_prevention
+      tags: intrusion_prevention, fail2ban
+
+    - role: kernel_hardening
+      tags: kernel_hardening, sysctl
+
+    - role: apparmor
+      tags: apparmor
+
+  post_tasks:
+    - name: Display hardening completion message
+      ansible.builtin.debug:
+        msg: "Server hardening completed successfully on {{ inventory_hostname }}"
+      tags: always

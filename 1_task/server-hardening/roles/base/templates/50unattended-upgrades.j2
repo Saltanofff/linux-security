@@ -1,0 +1,29 @@
+
+Unattended-Upgrade::Origins-Pattern {
+    // Security updates
+    "origin=Ubuntu,a=${distro_codename}-security,label=Ubuntu";
+    // Updates
+    "origin=Ubuntu,a=${distro_codename}-updates,label=Ubuntu";
+};
+
+Unattended-Upgrade::Packages {
+};
+
+Unattended-Upgrade::MinimalSteps "true";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::AutoFixInterruptedDpkg "true";
+Unattended-Upgrade::Download-Upgradeable-Packages "true";
+
+// Logging
+Unattended-Upgrade::Verbose "false";
+Unattended-Upgrade::Debug {
+    ""
+};
+
+// Mail report (optional)
+// Unattended-Upgrade::Mail "root";
+// Unattended-Upgrade::MailReport "on-change";
+
+// Automatic reboot settings (optional - disabled by default)
+Unattended-Upgrade::Automatic-Reboot "false";
+// Unattended-Upgrade::Automatic-Reboot-Time "02:00";

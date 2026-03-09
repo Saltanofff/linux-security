@@ -1,0 +1,11 @@
+---
+all:
+  children:
+    servers:
+      hosts:
+        server1:
+          ansible_host: 192.168.56.4
+      vars:
+        ansible_user: vagrant
+        ansible_ssh_private_key_file: ~/.ssh/ansible_key
+        ansible_become: true

@@ -1,0 +1,31 @@
+---
+- name: Get list of installed services
+  ansible.builtin.shell: |
+    systemctl list-units --type=service --state=running --no-pager | \
+    awk 'NR>1 {print $1}' | sed 's/\.service$//'
+  register: running_services
+  changed_when: false
+  tags: base, services
+
+- name: Display running services
+  ansible.builtin.debug:
+    var: running_services.stdout_lines
+  tags: base, services
+
+- name: Disable unnecessary services
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    state: stopped
+    enabled: false
+  loop: "{{ disabled_services }}"
+  ignore_errors: true
+  tags: base, services
+
+- name: Verify critical services are running
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop:
+    - ssh
+  tags: base, services, validation

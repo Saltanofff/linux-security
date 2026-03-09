@@ -1,0 +1,6 @@
+---
+# Mitigates: Exposure of unnecessary services, network-based attacks
+
+- name: Include firewall tasks
+  ansible.builtin.include_tasks: firewall.yml
+  tags: firewall

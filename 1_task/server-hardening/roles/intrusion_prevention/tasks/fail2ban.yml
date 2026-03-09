@@ -1,0 +1,45 @@
+---
+
+- name: Install Fail2Ban
+  ansible.builtin.apt:
+    name: fail2ban
+    state: present
+  tags: intrusion_prevention, fail2ban
+
+- name: Create Fail2Ban configuration directory
+  ansible.builtin.file:
+    path: /etc/fail2ban
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  tags: intrusion_prevention, fail2ban
+
+- name: Deploy Fail2Ban jail configuration
+  ansible.builtin.template:
+    src: jail.local.j2
+    dest: /etc/fail2ban/jail.local
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Fail2Ban
+  tags: intrusion_prevention, fail2ban
+
+- name: Ensure Fail2Ban service is running and enabled
+  ansible.builtin.systemd:
+    name: fail2ban
+    state: started
+    enabled: true
+  tags: intrusion_prevention, fail2ban
+
+- name: Check Fail2Ban status
+  ansible.builtin.command: fail2ban-client status
+  register: fail2ban_status
+  changed_when: false
+  failed_when: false
+  tags: intrusion_prevention, fail2ban, validation
+
+- name: Display Fail2Ban status
+  ansible.builtin.debug:
+    var: fail2ban_status.stdout_lines
+  tags: intrusion_prevention, fail2ban, validation

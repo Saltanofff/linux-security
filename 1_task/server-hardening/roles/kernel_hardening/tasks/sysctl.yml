@@ -1,0 +1,22 @@
+---
+- name: Apply kernel hardening parameters
+  ansible.builtin.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: true
+    ignoreerrors: true
+  loop: "{{ sysctl_settings | dict2items }}"
+  tags: kernel_hardening, sysctl
+
+- name: Verify kernel parameters
+  ansible.builtin.shell: |
+    sysctl -a | grep -E "net.ipv4.ip_forward|net.ipv4.tcp_syncookies|net.ipv4.conf.all.rp_filter"
+  register: sysctl_verification
+  changed_when: false
+  tags: kernel_hardening, sysctl, validation
+
+- name: Display kernel hardening status
+  ansible.builtin.debug:
+    var: sysctl_verification.stdout_lines
+  tags: kernel_hardening, sysctl, validation
